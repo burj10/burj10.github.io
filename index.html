@@ -85,7 +85,7 @@ body[data-v=home]{background:var(--ground)}
 <svg class="st" viewBox="0 0 390 520" aria-hidden="true"><circle cx="340" cy="66" r="17" fill="var(--moon)"/><circle cx="347" cy="61" r="15.500" fill="var(--sky)"/><g fill="var(--star)"><circle cx="40" cy="44" r="1.500"/><circle cx="74" cy="104" r="1.300"/><circle cx="14" cy="210" r="1.400"/><circle cx="377" cy="190" r="1.400"/><circle cx="312" cy="116" r="1.200"/><circle cx="12" cy="420" r="1.200"/><circle cx="379" cy="370" r="1.300"/></g></svg>
 <svg class="st wide" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="var(--star)"><circle cx="28" cy="64" r="1.8"/><circle cx="201" cy="36" r="1.8"/><circle cx="501" cy="115" r="1.8"/><circle cx="595" cy="14" r="2.2"/><circle cx="1099" cy="63" r="1.4"/><circle cx="87" cy="218" r="1.4"/><circle cx="275" cy="244" r="1.8"/><circle cx="410" cy="218" r="1.4"/><circle cx="666" cy="238" r="1.8"/><circle cx="743" cy="234" r="1.4"/><circle cx="140" cy="318" r="2.2"/><circle cx="281" cy="418" r="2.2"/><circle cx="416" cy="417" r="1.4"/><circle cx="659" cy="340" r="1.4"/><circle cx="740" cy="373" r="1.8"/><circle cx="133" cy="481" r="1.4"/><circle cx="287" cy="515" r="1.8"/><circle cx="490" cy="491" r="2.2"/><circle cx="624" cy="478" r="2.2"/><circle cx="1130" cy="544" r="2.2"/><circle cx="1310" cy="559" r="1.4"/><circle cx="1566" cy="558" r="1.8"/></g></svg>
 <svg class="hl" viewBox="0 0 390 210" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70q40-30 120-20t270-14v174H0z" fill="var(--hill)"/></svg>
-<h1>برج العشرة</h1>
+<h1 aria-label="برج العشرة">برج <span class="sr">ا</span><svg class="al" viewBox="0 0 44 146" aria-hidden="true"><path d="M22 30V6" stroke="var(--lit)" stroke-width="3" stroke-linecap="round"/><path d="M23.5 5.5l15 5.5-15 5.5z" fill="var(--coral)"/><path d="M8 46a14 17 0 0 1 28 0z" fill="var(--lit2)"/><rect x="2" y="45" width="40" height="7" rx="2.5" fill="var(--lamp)"/><path d="M6 52h32v94H6z" fill="var(--lit)"/><path d="M11 69v-6.5a4 4 0 0 1 8 0v6.5z" fill="var(--gone)"/><path d="M25 69v-6.5a4 4 0 0 1 8 0v6.5z" fill="#fff3c9"/><path d="M11 86v-6.5a4 4 0 0 1 8 0v6.5z" fill="var(--gone)"/><path d="M25 86v-6.5a4 4 0 0 1 8 0v6.5z" fill="var(--gone)"/><path d="M11 103v-6.5a4 4 0 0 1 8 0v6.5z" fill="#fff3c9"/><path d="M25 103v-6.5a4 4 0 0 1 8 0v6.5z" fill="var(--gone)"/><path d="M11 120v-6.5a4 4 0 0 1 8 0v6.5z" fill="var(--gone)"/><path d="M25 120v-6.5a4 4 0 0 1 8 0v6.5z" fill="#fff3c9"/><path d="M16 146v-10a6 6 0 0 1 12 0v10z" fill="var(--gone)"/></svg>لعشرة</h1>
 <svg class="dome" viewBox="0 0 110 54" aria-hidden="true"><path d="M53 2h4v22h-4z" fill="var(--wall2)"/><path d="M57 3l17 5-17 5z" fill="var(--coral)"/><path d="M3 54a52 32 0 0 1 104 0z" fill="var(--wall2)"/></svg>
 <div id="menu" class="bld"></div>
 <div class="stone"></div>
@@ -233,11 +233,11 @@ input:focus{border-color:var(--foc);outline:0}input::placeholder{color:var(--mut
 main{padding-bottom:calc(28*var(--u))}
 </style>
 <style>
-#sky .st.wide{display:none;left:0;width:100%;height:100%;margin:0}#side,#side2{display:contents}#u{position:absolute;top:0;left:0;width:calc(100*var(--u));height:0;visibility:hidden}
+#sky .st.wide{display:none;left:0;width:100%;height:100%;margin:0}#sky .al{width:.415em;height:1.377em;margin:0 .02em 0 .05em;vertical-align:baseline;overflow:visible}#side,#side2{display:contents}#u{position:absolute;top:0;left:0;width:calc(100*var(--u));height:0;visibility:hidden}
 @supports (width:min(1px,1vh)){
 /* الآيباد بالطول */
 @media (min-width:600px) and (min-height:560px) and (max-aspect-ratio:1/1),(min-width:600px) and (max-width:959px) and (min-height:560px){
-:root{--u:max(1px,min(.1096vh,.178vw))}
+:root{--u:max(1px,min(.1085vh,.178vw))}
 #sky .st.wide{display:block}
 .bld{max-width:calc(450*var(--u))}.stone{max-width:calc(482*var(--u));width:calc(100% - calc(36*var(--u)))}
 #cats{max-width:calc(800*var(--u));padding-inline:calc(24*var(--u))}#lists{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(10*var(--u))}
@@ -2062,12 +2062,12 @@ function fly(i){
   const run=pic=>{
     if(flyEnd!==end)return;const go=pic?930:40;w.classList.remove('wait');
     an(w,[{backgroundColor:wall},{backgroundColor:gold}],380,go);an(p,[{opacity:0},{opacity:1}],320,go+60);if(!pic)return later(end,500);
-    const V=window.visualViewport||{height:innerHeight,offsetTop:0},R=Math.min(1.6,Math.max(1,im.naturalHeight/im.naturalWidth)),u=U(),H=Math.min(186*u*R,V.height-120*u),W=H/R,cw=document.documentElement.clientWidth,OUT='cubic-bezier(.2,.75,.2,1)';
+    const V=window.visualViewport||{height:innerHeight,offsetTop:0},R=Math.min(1.6,Math.max(1,im.naturalHeight/im.naturalWidth)),u=U(),S=$('side').getBoundingClientRect(),gap=Math.min($('side2').getBoundingClientRect().top,V.offsetTop+V.height)-S.bottom-28*u,sp=S.height>0&&gap>110*u,H=sp?Math.min(300*u,gap):Math.min(186*u*R,V.height-120*u),W=H/R,cw=document.documentElement.clientWidth,OUT='cubic-bezier(.2,.75,.2,1)';
     an(c,[{opacity:0},{opacity:1}],1,go+440);
     o=document.createElement('div');o.id='pop';o.setAttribute('aria-hidden','true');$('play').append(o);
     // الحساب كله بالنسبة للصفحة نفسها مو للشاشة: لو تحركت الصفحة أو طلع الكيبورد، البوستر يتحرك معها وينزل في دوره
-    const z=o.getBoundingClientRect(),x=(cw-W)/2-z.left,y=V.offsetTop+(V.height-H-46*u)/2-z.top;o.innerHTML=`<i></i><div style="left:${x}px;top:${y}px;width:${W}px;height:${H}px"><u></u><img alt="" src="${im.src}"></div><b style="top:${y+H+14*u}px;left:${16-z.left}px;width:${cw-32}px"></b>`;
-    const[dim,f,t]=o.children,[g1,pc]=f.children;t.textContent=p.firstChild.textContent;
+    const z=o.getBoundingClientRect(),x=(sp?S.left+(S.width-W)/2:(cw-W)/2)-z.left,y=(sp?S.bottom+14*u+(gap-H)/2:V.offsetTop+(V.height-H-46*u)/2)-z.top;o.innerHTML=`<i></i><div style="left:${x}px;top:${y}px;width:${W}px;height:${H}px"><u></u><img alt="" src="${im.src}"></div><b style="top:${y+H+14*u}px;left:${16-z.left}px;width:${cw-32}px"></b>`;
+    const[dim,f,t]=o.children,[g1,pc]=f.children;t.textContent=p.firstChild.textContent;if(sp)dim.hidden=t.hidden=true;
     an(dim,[{opacity:0},{opacity:1}],220);an(t,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],260,120,OUT);an(f,[{opacity:0,transform:`translate(${W*.14}px,${H*.14}px) scale(.72)`},{opacity:1,transform:'none'}],320,0,OUT);an(pc,[{clipPath:`inset(0px 0px round ${18*u}px)`},{clipPath:`inset(0px 0px round ${18*u}px)`}],1);
     later(()=>{
       const r=im.getBoundingClientRect(),q=o.getBoundingClientRect(),s=Math.max(r.width/W,r.height/H),cx=(W-r.width/s)/2,cy=(H-r.height/s)/2,E='cubic-bezier(.55,.05,.15,1)',seen=r.height&&r.bottom>V.offsetTop-60&&r.top<V.offsetTop+V.height+60;
