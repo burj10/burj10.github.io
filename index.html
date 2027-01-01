@@ -160,7 +160,7 @@ input:focus{border-color:var(--foc);outline:0}input::placeholder{color:var(--mut
 .miss .w{background:var(--gone);box-shadow:inset 0 0 0 1px var(--line)}.miss .w span{font-weight:400}.miss .w i{color:var(--mute)}
 .at .w{outline:2px solid var(--foc);outline-offset:1px}#fl li[data-a]:not(.on):not(.miss){cursor:pointer}
 .on .w.wait{background:var(--wall);transition:none}.w.wait>*{opacity:0!important}
-#pop{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}#pop>i{position:absolute;inset:0;background:rgba(20,26,22,.72)}#pop>div{position:absolute;transform-origin:0 0;will-change:transform}#pop u{position:absolute;inset:0;border-radius:18px;box-shadow:0 0 50px 6px rgba(var(--gl),.35)}#pop img{position:relative;display:block;width:100%;height:100%;object-fit:cover}#pop b{position:absolute;left:16px;right:16px;text-align:center;font-size:21px;font-weight:600;line-height:1.4}
+#pop{position:absolute;left:0;top:0;width:0;height:0;z-index:40;pointer-events:none}#pop>i{position:fixed;inset:-70vh 0;background:rgba(20,26,22,.72)}#pop>div{position:absolute;transform-origin:0 0;will-change:transform}#pop u{position:absolute;inset:0;border-radius:18px;box-shadow:0 0 50px 6px rgba(var(--gl),.35)}#pop img{position:relative;display:block;width:100%;height:100%;object-fit:cover}#pop b{position:absolute;text-align:center;font-size:21px;font-weight:600;line-height:1.4}
 /* غلاف اللعبة: يطلع إذا انفتح الدور، وبالضغط عليه يكبر */
 .cv{flex:none;width:44px;height:53px;margin:-5px 0 -5px -6px;display:grid;place-items:center}.cv img{width:38px;height:49px;object-fit:cover;border-radius:11px}.miss .cv img{filter:saturate(.7) brightness(.85)}
 #big{border:0;padding:14px;border-radius:22px;background:var(--wall);color:var(--on);text-align:center;max-width:min(320px,calc(100vw - 40px));cursor:pointer}#big::backdrop{background:rgba(18,24,29,.78)}
@@ -1999,21 +1999,24 @@ function fly(i){
   const run=pic=>{
     if(flyEnd!==end)return;const go=pic?930:40;w.classList.remove('wait');
     an(w,[{backgroundColor:wall},{backgroundColor:gold}],380,go);an(p,[{opacity:0},{opacity:1}],320,go+60);if(!pic)return later(end,500);
-    const V=window.visualViewport||{height:innerHeight,offsetTop:0},R=Math.min(1.6,Math.max(1,im.naturalHeight/im.naturalWidth)),H=Math.min(186*R,V.height-120),W=H/R,x=(document.documentElement.clientWidth-W)/2,y=V.offsetTop+(V.height-H-46)/2,OUT='cubic-bezier(.2,.75,.2,1)';
+    const V=window.visualViewport||{height:innerHeight,offsetTop:0},R=Math.min(1.6,Math.max(1,im.naturalHeight/im.naturalWidth)),H=Math.min(186*R,V.height-120),W=H/R,cw=document.documentElement.clientWidth,OUT='cubic-bezier(.2,.75,.2,1)';
     an(c,[{opacity:0},{opacity:1}],1,go+440);
-    o=document.createElement('div');o.id='pop';o.setAttribute('aria-hidden','true');o.innerHTML=`<i></i><div style="left:${x}px;top:${y}px;width:${W}px;height:${H}px"><u></u><img alt="" src="${im.src}"></div><b style="top:${y+H+14}px"></b>`;
-    const[dim,f,t]=o.children,[g1,pc]=f.children;t.textContent=p.firstChild.textContent;document.body.append(o);
+    o=document.createElement('div');o.id='pop';o.setAttribute('aria-hidden','true');$('play').append(o);
+    // الحساب كله بالنسبة للصفحة نفسها مو للشاشة: لو تحركت الصفحة أو طلع الكيبورد، البوستر يتحرك معها وينزل في دوره
+    const z=o.getBoundingClientRect(),x=(cw-W)/2-z.left,y=V.offsetTop+(V.height-H-46)/2-z.top;o.innerHTML=`<i></i><div style="left:${x}px;top:${y}px;width:${W}px;height:${H}px"><u></u><img alt="" src="${im.src}"></div><b style="top:${y+H+14}px;left:${16-z.left}px;width:${cw-32}px"></b>`;
+    const[dim,f,t]=o.children,[g1,pc]=f.children;t.textContent=p.firstChild.textContent;
     an(dim,[{opacity:0},{opacity:1}],220);an(t,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],260,120,OUT);an(f,[{opacity:0,transform:`translate(${W*.14}px,${H*.14}px) scale(.72)`},{opacity:1,transform:'none'}],320,0,OUT);an(pc,[{clipPath:'inset(0px 0px round 18px)'},{clipPath:'inset(0px 0px round 18px)'}],1);
     later(()=>{
-      const r=im.getBoundingClientRect(),s=Math.max(r.width/W,r.height/H),cx=(W-r.width/s)/2,cy=(H-r.height/s)/2,E='cubic-bezier(.55,.05,.15,1)',seen=r.height&&r.top>V.offsetTop-8&&r.bottom<V.offsetTop+V.height+8;
+      const r=im.getBoundingClientRect(),q=o.getBoundingClientRect(),s=Math.max(r.width/W,r.height/H),cx=(W-r.width/s)/2,cy=(H-r.height/s)/2,E='cubic-bezier(.55,.05,.15,1)',seen=r.height&&r.bottom>V.offsetTop-60&&r.top<V.offsetTop+V.height+60;
       an(dim,[{opacity:1},{opacity:0}],400,0,'ease','forwards');an(t,[{opacity:1},{opacity:0}],170,0,'ease','forwards');an(g1,[{opacity:1},{opacity:0}],260,0,'ease','forwards');
       if(!seen)return an(f,[{opacity:1,transform:'none'},{opacity:0,transform:`translate(${W*.07}px,${H*.07}px) scale(.86)`}],320,0,'ease','forwards');
-      an(f,[{transform:'none'},{transform:`translate(${r.left-x-cx*s}px,${r.top-y-cy*s}px) scale(${s})`}],560,0,E,'forwards');
+      an(f,[{transform:'none'},{transform:`translate(${r.left-q.left-x-cx*s}px,${r.top-q.top-y-cy*s}px) scale(${s})`}],560,0,E,'forwards');
       an(pc,[{clipPath:'inset(0px 0px round 18px)'},{clipPath:`inset(${cy}px ${cx}px round ${11/s}px)`}],560,0,E,'forwards');
     },820);later(end,1400);
   };
-  if(!im||im.complete)return run(!!(im&&im.naturalWidth));
-  w.classList.add('wait');im.onload=()=>run(true);im.onerror=()=>run(false);later(()=>{if(w.classList.contains('wait'))run(false)},700);
+  if(!im)return run(false);w.classList.add('wait');
+  if(im.complete)return void requestAnimationFrame(()=>requestAnimationFrame(()=>run(!!im.naturalWidth)));
+  im.onload=()=>run(true);im.onerror=()=>run(false);later(()=>{if(w.classList.contains('wait'))run(false)},700);
 }
 // فتح القائمة: درايش البطاقة تولّع، وتطير كل وحدة لدورها، وتتمدد لين تصير هي الدور
 function open10(b,go){
@@ -2116,8 +2119,8 @@ function guess(t,id,force){
   paint();
 }
 // يخلي الدور اللي نوّر يبان فوق الكيبورد
-function see(){const li=$('fl').children[g.floor];if(!li)return;const r=li.getBoundingClientRect(),top=$('ask').getBoundingClientRect().bottom+8,bot=(window.visualViewport?visualViewport.height:innerHeight)-12;
-  if(r.bottom>bot)window.scrollBy({top:r.bottom-bot+40,behavior:'smooth'});else if(r.top<top)window.scrollBy({top:r.top-top-40,behavior:'smooth'})}
+function see(how='smooth'){const li=$('fl').children[g.floor];if(!li)return;const r=li.getBoundingClientRect(),top=$('ask').getBoundingClientRect().bottom+8,bot=(window.visualViewport?visualViewport.height:innerHeight)-12;
+  if(r.bottom>bot)window.scrollBy({top:r.bottom-bot+40,behavior:how});else if(r.top<top)window.scrollBy({top:r.top-top-40,behavior:how})}
 const HEART=y=>`<svg class="${y?'':'n'}" viewBox="0 0 22 20" aria-hidden="true"><path d="M11 18C4 13 2 10 2 6.500A4.500 4.500 0 0 1 11 5a4.500 4.500 0 0 1 9 1.500C20 10 18 13 11 18z"/></svg>`;
 function paint(){
   const l=find(g.id),F=full(l).it,n=F.length,C=['var(--lit)','var(--two)'],du=g.mode==='duel',done=cnt(g);
@@ -2144,7 +2147,7 @@ function sug(){
   const l=find(g.id),F=full(l),skip=new Set(l.sq?[]:F.it.filter((e,i)=>g.f[i]).map(e=>e.id));shown=suggest(l,v,skip);
   s.innerHTML=shown.map((e,i)=>opt(e,i,l)).join('');s.hidden=!shown.length;
 }
-function send(t,id,force){$('gi').value='';sug();guess(t,id,force);if(g.over){$('gi').blur();window.scrollTo(0,0)}else{$('gi').focus({preventScroll:true});if(g.mood==='joy')see()}if(g.mood==='joy')fly(g.last)}
+function send(t,id,force){$('gi').value='';sug();guess(t,id,force);if(g.over){$('gi').blur();window.scrollTo(0,0)}else{$('gi').focus({preventScroll:true});if(g.mood==='joy')see(calm()||!$('fl').children[g.last].querySelector('.cv')?'smooth':'auto')}if(g.mood==='joy')fly(g.last)}
 const pool=()=>{if(mode!=='duel'&&view!=='cats')return L;if(tab==='m')return mine;const p=L.filter(l=>l.c===tab),q=view==='cats'?p.filter(inFlt):p;return q.length?q:p};
 const rand=p=>{p=p.filter(l=>l.id!==(g&&g.id));const f=p.filter(l=>top10[l.id]==null),q=f.length&&mode!=='duel'?f:p.length?p:L;return q[Math.floor(Math.random()*q.length)].id};
 const sure=(b,t,f)=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent=t;f()}else{b.dataset.sure=1;b.textContent='متأكد؟';setTimeout(()=>{delete b.dataset.sure;b.textContent=t},3000)}};
