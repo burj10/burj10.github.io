@@ -1996,15 +1996,16 @@ function start(id,m){
   g={v:2,id,mode:m,date:today(),f:Array(n).fill(null),h:Array(n).fill(0),life:[3,3],turn:0,tried:[],hints:F.some(e=>e.q)?1:2,over:false,floor:l.sq?0:n-1,mood:'',msg:m==='duel'?`${nm(0)} يبدأ`:l.sq?'اضغط أي دور تعرف بطله، أو ابدأ من فوق':'ابدأ بأول اسم يجي على بالك',t:30};
   open();
 }
-// صور رسمية للمسلسلات والأنمي من TVmaze. ما نعرض الصورة إلا إذا تطابق الاسم أو السنة
-const PK={s:1,n:1,a:1},pn=e=>(e.en||e.n).replace(/ S\d+$/,''),simp=x=>String(x||'').normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/&/g,'and').replace(/^the /,'').replace(/[^a-z0-9\u0600-\u06ff]/g,'');
+// صور رسمية للمسلسلات من TVmaze وللأنمي من AniList. ما نعرض الصورة إلا إذا تطابق الاسم أو السنة
+const PK={s:'TVmaze',n:'TVmaze',a:'AniList'},pn=e=>(e.en||e.n).replace(/ S\d+$/,''),simp=x=>String(x||'').normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/&/g,'and').replace(/^the /,'').replace(/[^a-z0-9\u0600-\u06ff]/g,'');
 const pics=get('pics',{}),PY={};for(const l of L)if(PK[l.k]&&!l.yr)for(const[id,v]of l.a)if(/^(19|20)\d\d$/.test(v))PY[pn(K[id])]=v;
-const best=(n,r)=>{const y=PY[n],ex=r.filter(x=>x.t.some(t=>simp(t)===simp(n))),m=y?ex.find(x=>x.y===y)||ex.find(x=>Math.abs(x.y-y)<2)||r.slice(0,3).find(x=>x.y===y):ex[0]||(simp(n).length>5?r.slice(0,1).find(x=>x.t.some(t=>simp(t).startsWith(simp(n)))):0);return m&&/^https:\/\/static\.tvmaze\.com\//.test(m.u)?m.u:''};
+const best=(n,r)=>{const y=PY[n],ex=r.filter(x=>x.t.some(t=>simp(t)===simp(n))),m=y?ex.find(x=>x.y===y)||ex.find(x=>Math.abs(x.y-y)<2)||r.slice(0,3).find(x=>x.y===y):ex[0];return m&&/^https:\/\/(static\.tvmaze\.com|s4\.anilist\.co)\//.test(m.u)?m.u:''};
 const askTv=async n=>{const r=await fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(n));if(r.ok)pics[n]=best(n,(await r.json()).map(({show:x})=>({t:[x.name],y:(x.premiered||'').slice(0,4),u:x.image?x.image.medium:''})))};
+const askAni=async ns=>{const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({query:`query{${ns.map((n,i)=>`m${i}:Page(perPage:5){media(search:${JSON.stringify(n)},type:ANIME,isAdult:false,sort:SEARCH_MATCH){startDate{year}title{romaji english}synonyms coverImage{large}}}`).join(' ')}}`})});if(!r.ok)return;const d=(await r.json()).data;ns.forEach((n,i)=>{if(d&&d['m'+i])pics[n]=best(n,d['m'+i].media.map(x=>({t:[x.title.english,x.title.romaji,...x.synonyms],y:String(x.startDate.year),u:x.coverImage.large})))})};
 async function loadPics(l){
   if(!PK[l.k])return;const ns=[...new Set(full(l).it.map(pn))],need=ns.filter(n=>pics[n]==null);
-  if(need.length){await Promise.allSettled(need.map(askTv));put('pics',pics)}
-  ns.forEach(n=>{if(pics[n])new Image().src=pics[n]});if(g&&g.id===l.id&&view==='play'){pix();$('cr').innerHTML='الصور من <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze</a>، رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a>';$('cr').hidden=!ns.some(n=>pics[n])}
+  if(need.length){await(l.k==='a'?askAni(need).catch(()=>{}):Promise.allSettled(need.map(askTv)));put('pics',pics)}
+  ns.forEach(n=>{if(pics[n])new Image().src=pics[n]});if(g&&g.id===l.id&&view==='play'){pix();const w=PK[l.k];$('cr').innerHTML=w==='TVmaze'?'صور المسلسلات من <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze</a>، رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a>':'صور الأنمي من <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>';$('cr').hidden=!ns.some(n=>pics[n])}
 }
 function pix(){const l=find(g.id);if(!PK[l.k])return;full(l).it.forEach((e,i)=>{const m=$('fl').children[i].querySelector('.pic'),u=pics[pn(e)],o=g.f[i]||g.over&&g.rev!==false;if(!m)return;m.onerror=()=>m.hidden=true;if(u&&o){if(m.src!==u)m.src=u;m.hidden=false}else m.hidden=true})}
 function pop(e){const u=pics[pn(e)],p=$('pop');if(!u)return;p.children[0].src=u;p.children[1].textContent=e.n;const a=$('ask');p.style.top=(a.hidden?90:a.getBoundingClientRect().bottom+6)+'px';p.className='';void p.offsetWidth;p.className='pg'}
