@@ -159,7 +159,8 @@ input:focus{border-color:var(--foc);outline:0}input::placeholder{color:var(--mut
 .on .w{background:var(--c);color:var(--dark)}.on p,.miss p{opacity:1}.w:not(:has(.cv)){padding-left:15px}
 .miss .w{background:var(--gone);box-shadow:inset 0 0 0 1px var(--line)}.miss .w span{font-weight:400}.miss .w i{color:var(--mute)}
 .at .w{outline:2px solid var(--foc);outline-offset:1px}#fl li[data-a]:not(.on):not(.miss){cursor:pointer}
-.new .w{animation:wn .55s linear}@keyframes wn{0%{filter:brightness(.55)}18%{filter:brightness(1.05)}34%{filter:brightness(.6)}55%{filter:brightness(1.05)}72%{filter:brightness(.85)}100%{filter:none}}
+.on .w.wait{background:var(--wall);transition:none}.w.wait>*{opacity:0!important}
+#pop{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}#pop>i{position:absolute;inset:0;background:rgba(20,26,22,.72)}#pop>div{position:absolute;transform-origin:0 0;will-change:transform}#pop u{position:absolute;inset:0;border-radius:18px;box-shadow:0 0 50px 6px rgba(var(--gl),.35)}#pop img{position:relative;display:block;width:100%;height:100%;object-fit:cover}#pop b{position:absolute;left:16px;right:16px;text-align:center;font-size:21px;font-weight:600;line-height:1.4}
 /* غلاف اللعبة: يطلع إذا انفتح الدور، وبالضغط عليه يكبر */
 .cv{flex:none;width:44px;height:53px;margin:-5px 0 -5px -6px;display:grid;place-items:center}.cv img{width:38px;height:49px;object-fit:cover;border-radius:11px}.miss .cv img{filter:saturate(.7) brightness(.85)}
 #big{border:0;padding:14px;border-radius:22px;background:var(--wall);color:var(--on);text-align:center;max-width:min(320px,calc(100vw - 40px));cursor:pointer}#big::backdrop{background:rgba(18,24,29,.78)}
@@ -1955,7 +1956,7 @@ const cnt=(x,p)=>x.f.filter(f=>f&&(p==null||f.by===p)).length;
 const CV=new Set('gots hitman re4 mgs detroit daysg mafia2 sleepd watchd fc3 heavyr stray plague ow rocketl helld rivals bioshock cyber re2 fifa deathst bully overc arkham gt7 re7 re8 sh2 deadsp alieniso evilw untild bloodb ds1 ds3 demons wukong liesp nioh hollow crash dh budokai black nfsmw dmc sotc acb acr ac3 ac4 acrog acuni acsyn acori coe bg3 botw unch4 codbo3 gtsport gt3 gtavc gt4 gta3 tekken5 ffx mgs2 ff12 codmw4 codbo7 codmw3 codmw2 codvg codcw codmw codbo4 codbo6 astrob ac1 outlast gow er tlou1 ac2 tlou2 fortnite warzone apex valorant gta5 mc itt horizon spiderg sekiro rdr2 unch w3 r6 gta6 dbd littlen tekken we gtasa ptg codww2 kh adol bb bcs blacklist blackm bob boys casa cher crown dahmer dark dexter got hand home house iwfy lost mad manifest mentalist narcos ozark peaky pitt prison queen robot s24 severance sherlock shogun sopr strang succ suits tlou truedet twd vikings wedn wire witcher you wd1 wd2 st4 st5 br1 br3'.split(' ')),CA={wd1:'wedn',wd2:'wedn',st4:'strang',st5:'strang',br1:'br',br3:'br'},cv=id=>`covers/${CA[id]||id}.jpg`;
 
 let ac;const beep=(...n)=>{if(!sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();n.forEach(([f,t,d=.3,v0=.12])=>{const o=ac.createOscillator(),v=ac.createGain(),s=ac.currentTime+t;o.type='sine';o.frequency.value=f;v.gain.setValueAtTime(.0001,s);v.gain.exponentialRampToValueAtTime(v0,s+.012);v.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(v).connect(ac.destination);o.start(s);o.stop(s+d)})}catch{}};
-const show=v=>{pkEnd&&pkEnd();view=v;document.body.dataset.v=v;if(v!=='home'){lt.forEach(clearTimeout);lt=[]}for(const i of['home','cats','idea','rep','play'])$(i).hidden=i!==v;clearInterval(tick);if(v==='home')home();if(v==='cats')cats();window.scrollTo(0,0)};
+const show=v=>{pkEnd&&pkEnd();flyEnd&&flyEnd();view=v;document.body.dataset.v=v;if(v!=='home'){lt.forEach(clearTimeout);lt=[]}for(const i of['home','cats','idea','rep','play'])$(i).hidden=i!==v;clearInterval(tick);if(v==='home')home();if(v==='cats')cats();window.scrollTo(0,0)};
 
 const IC={f:'M4 9h16v10H4zM4 9l1.500-4h15L19 9M9.500 5L8 9M15 5l-1.500 4',s:'M4 7h16v11H4zM9 3.500l3 3.500 3-3.500',a:'M12 4l2.400 5.100 5.600.700-4.100 3.900 1.100 5.600L12 16.500l-5 2.800 1.100-5.600L4 9.800l5.600-.700z',
 v:'M7.500 8h9c3.500 0 4.500 9.500 2.300 9.500-1.600 0-2.300-2.700-3.600-2.700H8.800c-1.300 0-2 2.700-3.600 2.700C3 17.500 4 8 7.500 8zM8.500 10.300v2.600M7.200 11.600h2.600',b:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8.500l3.300 2.400-1.200 3.900H9.900l-1.200-3.900zM12 4v4.500M19.600 9.700l-4.300 1.200M16.700 18.500l-2.600-3.700M7.300 18.500l2.600-3.700M4.400 9.700l4.300 1.200',
@@ -1987,7 +1988,33 @@ function lamps(first){
   if(!calm())later(()=>document.hidden?lamps(1):lamps(),17000+Math.random()*7000);
 }
 // الدخول من الرئيسية لقسم: البرج ينفتح من الدور اللي انضغط. فوقه يطلع، وتحته ينزل، واسم القسم ينزلق ويصير عنوان الصفحة
-let busy=0,pkEnd=null;
+let busy=0,pkEnd=null,flyEnd=null;
+// الجواب الصح: البوستر يطلع كبير بنص الشاشة، وبعدها يطير لمكانه في الدور
+function fly(i){
+  flyEnd&&flyEnd();
+  const li=$('fl').children[i],w=li&&li.querySelector('.w');if(!w||calm()||!w.animate)return;
+  const p=w.querySelector('p'),c=w.querySelector('.cv'),im=c&&c.querySelector('img'),as=[],tm=[],gold=getComputedStyle(li).getPropertyValue('--c').trim(),wall=getComputedStyle(li).getPropertyValue('--wall').trim(),
+    an=(e,k,d,t=0,ea='ease',f='both')=>as.push(e.animate(k,{duration:d,delay:t,easing:ea,fill:f})),later=(f,t)=>tm.push(setTimeout(f,t));let o=null;
+  const end=flyEnd=()=>{flyEnd=null;tm.forEach(clearTimeout);as.forEach(a=>a.cancel());o&&o.remove();w.classList.remove('wait')};
+  const run=pic=>{
+    if(flyEnd!==end)return;const go=pic?930:40;w.classList.remove('wait');
+    an(w,[{backgroundColor:wall},{backgroundColor:gold}],380,go);an(p,[{opacity:0},{opacity:1}],320,go+60);if(!pic)return later(end,500);
+    const V=window.visualViewport||{height:innerHeight,offsetTop:0},R=Math.min(1.6,Math.max(1,im.naturalHeight/im.naturalWidth)),H=Math.min(186*R,V.height-120),W=H/R,x=(document.documentElement.clientWidth-W)/2,y=V.offsetTop+(V.height-H-46)/2,OUT='cubic-bezier(.2,.75,.2,1)';
+    an(c,[{opacity:0},{opacity:1}],1,go+440);
+    o=document.createElement('div');o.id='pop';o.setAttribute('aria-hidden','true');o.innerHTML=`<i></i><div style="left:${x}px;top:${y}px;width:${W}px;height:${H}px"><u></u><img alt="" src="${im.src}"></div><b style="top:${y+H+14}px"></b>`;
+    const[dim,f,t]=o.children,[g1,pc]=f.children;t.textContent=p.firstChild.textContent;document.body.append(o);
+    an(dim,[{opacity:0},{opacity:1}],220);an(t,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],260,120,OUT);an(f,[{opacity:0,transform:`translate(${W*.14}px,${H*.14}px) scale(.72)`},{opacity:1,transform:'none'}],320,0,OUT);an(pc,[{clipPath:'inset(0px 0px round 18px)'},{clipPath:'inset(0px 0px round 18px)'}],1);
+    later(()=>{
+      const r=im.getBoundingClientRect(),s=Math.max(r.width/W,r.height/H),cx=(W-r.width/s)/2,cy=(H-r.height/s)/2,E='cubic-bezier(.55,.05,.15,1)',seen=r.height&&r.top>V.offsetTop-8&&r.bottom<V.offsetTop+V.height+8;
+      an(dim,[{opacity:1},{opacity:0}],400,0,'ease','forwards');an(t,[{opacity:1},{opacity:0}],170,0,'ease','forwards');an(g1,[{opacity:1},{opacity:0}],260,0,'ease','forwards');
+      if(!seen)return an(f,[{opacity:1,transform:'none'},{opacity:0,transform:`translate(${W*.07}px,${H*.07}px) scale(.86)`}],320,0,'ease','forwards');
+      an(f,[{transform:'none'},{transform:`translate(${r.left-x-cx*s}px,${r.top-y-cy*s}px) scale(${s})`}],560,0,E,'forwards');
+      an(pc,[{clipPath:'inset(0px 0px round 18px)'},{clipPath:`inset(${cy}px ${cx}px round ${11/s}px)`}],560,0,E,'forwards');
+    },820);later(end,1400);
+  };
+  if(!im||im.complete)return run(!!(im&&im.naturalWidth));
+  w.classList.add('wait');im.onload=()=>run(true);im.onerror=()=>run(false);later(()=>{if(w.classList.contains('wait'))run(false)},700);
+}
 // فتح القائمة: درايش البطاقة تولّع، وتطير كل وحدة لدورها، وتتمدد لين تصير هي الدور
 function open10(b,go){
   const C=$('cats'),bt=b.querySelector('b'),mt=[...b.querySelectorAll('.mt i')];
@@ -2117,7 +2144,7 @@ function sug(){
   const l=find(g.id),F=full(l),skip=new Set(l.sq?[]:F.it.filter((e,i)=>g.f[i]).map(e=>e.id));shown=suggest(l,v,skip);
   s.innerHTML=shown.map((e,i)=>opt(e,i,l)).join('');s.hidden=!shown.length;
 }
-function send(t,id,force){$('gi').value='';sug();guess(t,id,force);if(g.over){$('gi').blur();window.scrollTo(0,0)}else{$('gi').focus({preventScroll:true});if(g.mood==='joy')see()}}
+function send(t,id,force){$('gi').value='';sug();guess(t,id,force);if(g.over){$('gi').blur();window.scrollTo(0,0)}else{$('gi').focus({preventScroll:true});if(g.mood==='joy')see()}if(g.mood==='joy')fly(g.last)}
 const pool=()=>{if(mode!=='duel'&&view!=='cats')return L;if(tab==='m')return mine;const p=L.filter(l=>l.c===tab),q=view==='cats'?p.filter(inFlt):p;return q.length?q:p};
 const rand=p=>{p=p.filter(l=>l.id!==(g&&g.id));const f=p.filter(l=>top10[l.id]==null),q=f.length&&mode!=='duel'?f:p.length?p:L;return q[Math.floor(Math.random()*q.length)].id};
 const sure=(b,t,f)=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent=t;f()}else{b.dataset.sure=1;b.textContent='متأكد؟';setTimeout(()=>{delete b.dataset.sure;b.textContent=t},3000)}};
