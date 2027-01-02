@@ -2274,7 +2274,7 @@ function sug(){
 function send(t,id,force){$('gi').value='';sug();guess(t,id,force);if(g.over){$('gi').blur();window.scrollTo(0,0)}else{$('gi').focus({preventScroll:true});if(g.mood==='joy')see(calm()||!$('fl').children[g.last].querySelector('.cv')?'smooth':'auto')}if(g.mood==='joy')fly(g.last)}
 // ===== أونلاين: الشاشات والجولة. الاتصال نفسه في online.js =====
 // عنوان سيرفر الأونلاين (server.js على Cloudflare). إذا فاضي، طابق الأونلاين ما يطلع على burj10.github.io
-const SERVER='',ONLINE=!!SERVER||!location.host.endsWith('github.io');
+const SERVER='burj10.burj10.workers.dev',ONLINE=!!SERVER||!location.host.endsWith('github.io');
 const OL={f:['film','who','thing','imdb','anim','mcu','nolan','leo','pix1','dis','animwho','plot','villain','quote','hpf','spidey','vgm'],s:['swho','place','sthing','splot','shero','sitcom','cartoon','saudi'],a:['awho','power','mpop','spc','aplot','asport','afilm','straw'],v:['vhero','vstory','online','vplace','vthing','horrg','ps2old','vwho','goty'],b:['bball','bwc','bwcw','bsplw','bking','bksa','bspl','bgoal','bleag']},SECS=180,FOUND=6000,NEXT=4600;
 const cleanName=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,12),sess=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem('b10.'+k);v==null?sessionStorage.removeItem('b10.'+k):sessionStorage.setItem('b10.'+k,v)}catch{return null}};
 let nick=cleanName(get('myname','')),onp='ready',seek=[],netT=0,foe='',nlist='';
