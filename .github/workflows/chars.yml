@@ -1,0 +1,23 @@
+# يشتغل يدوي بس: Actions > شخصيات الأنمي > Run workflow
+name: شخصيات الأنمي
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  chars:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: البحث في AniList
+        run: node tools/chars.mjs && pip install -q pillow && mkdir -p /tmp/sheets && python3 tools/chars-sheet.py
+      - name: حفظ النتيجة للمراجعة
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools && (git diff --cached --quiet || git commit -qm "نتيجة صور الشخصيات، للمراجعة") && git pull -q --rebase && git push -q
+          git checkout -q --orphan review-posters && git rm -rqf . && cp /tmp/sheets/*.jpg . && git add *.jpg
+          git commit -qm "لوحة الشخصيات للمراجعة" && git push -qf origin review-posters
