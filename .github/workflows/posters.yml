@@ -15,6 +15,7 @@ jobs:
       - name: البحث عن البوسترات
         env:
           TMDB_KEY: ${{ secrets.TMDB_KEY }}
+          ALTS: got
         run: node tools/posters.mjs
       - name: حفظ النتيجة للمراجعة
         run: |
