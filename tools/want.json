@@ -300,9 +300,5 @@
 ["treasure", "tv", 1978, true, ["Treasure Island", "宝島"]],
 ["digimon", "tv", 1999, true, ["Digimon Adventure", "Digimon: Digital Monsters", "デジモンアドベンチャー"]],
 ["flone", "tv", 1981, true, ["The Swiss Family Robinson: Flone of the Mysterious Island", "家族ロビンソン漂流記 ふしぎな島のフローネ"]],
-["pokemon", "tv", 1997, true, ["Pokémon", "ポケットモンスター"]],
-["got", "tv", 2011, false, ["Game of Thrones"]],
-["twd", "tv", 2010, false, ["The Walking Dead"]],
-["pitt", "tv", 2025, false, ["The Pitt"]],
-["bob", "tv", 2001, false, ["Band of Brothers"]]
+["pokemon", "tv", 1997, true, ["Pokémon", "ポケットモンスター"]]
 ]
