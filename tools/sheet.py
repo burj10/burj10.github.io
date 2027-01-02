@@ -13,3 +13,10 @@ for n in range(0,len(F),60):
     for i,(o,im) in enumerate(zip(F[n:n+60],I[n:n+60])):
         x,y=i%12*156,i//12*250;S.paste(im,(x+3,y+20));d.text((x+4,y+3),f"{n+i+1} {o['id']}"[:18],fill='black',font=f)
     S.save(f'/tmp/sheets/s{n//60+1}.jpg',quality=86)
+# البدائل: كل عمل بسطر
+import os
+if os.path.exists('tools/alts.json'):
+    A=json.load(open('tools/alts.json'));S=Image.new('RGB',(12*156,len(A)*250),'white');d=ImageDraw.Draw(S)
+    for r,(k,ps) in enumerate(A.items()):
+        for c,p in enumerate(ps):S.paste(get({'id':k,'poster':p}),(c*156+3,r*250+20));d.text((c*156+4,r*250+3),f'{k} {c}',fill='black',font=f)
+    S.save('/tmp/sheets/alts.jpg',quality=88)
