@@ -196,7 +196,7 @@ input:focus{border-color:var(--foc);outline:0}input::placeholder{color:var(--mut
 .fm textarea{display:block;min-height:calc(140*var(--u));resize:vertical;line-height:1.6}.fm select:focus,.fm textarea:focus{border-color:var(--foc);outline:0}.fm textarea::placeholder{color:var(--mute);opacity:1}
 .cn{display:flex;justify-content:space-between;gap:calc(12*var(--u));font-size:calc(13.5*var(--u));margin-top:calc(4*var(--u))}.fm [role=status]{font-weight:600;min-height:calc(28*var(--u));margin-top:calc(8*var(--u))}
 .fm iframe{display:block;width:100%;height:calc(340*var(--u));border:0;border-radius:calc(18*var(--u));background:#fff;margin:calc(10*var(--u)) 0}.fm .alt{width:100%}.fm a{color:inherit;font-weight:600}
-.fm .pp{margin-bottom:calc(4*var(--u))}
+.fm .pp{margin-bottom:calc(4*var(--u))}.fm .dev{margin-top:calc(24*var(--u));font-size:calc(14*var(--u));line-height:1.6;color:var(--mute);text-align:center;text-wrap:balance}
 </style>
 <main id="set" class="fm" hidden>
 <div class="bar"><button class="ic" data-a="home" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><b></b><span style="width:calc(46*var(--u))"></span></div>
@@ -226,6 +226,7 @@ input:focus{border-color:var(--foc);outline:0}input::placeholder{color:var(--mut
 <div class="cn"><span>لا تكتب معلومات شخصية</span><span id="rpc" dir="ltr">0/500</span></div>
 <p id="rpmsg" role="status"></p><button class="go" style="width:100%">أرسل البلاغ</button></form>
 <div id="rpd" hidden><p id="rpok" tabindex="-1">تأكيد الإرسال يطلع لك تحت. إذا طلب منك تحقق، كمّله عشان يوصل البلاغ.</p><iframe id="rpf" name="rpf" title="تأكيد إرسال البلاغ"></iframe><button class="alt" data-a="repnew">بلاغ ثاني</button><p style="text-align:center;margin-top:calc(12*var(--u))">ما طلع التأكيد؟ <a id="rpx" target="_blank" rel="noopener">افتح نموذج البلاغات</a></p></div>
+<p class="dev">الموقع قيد التطوير، وممكن تواجهك فيه مشاكل. بلّغنا عنها ونصلحها.</p>
 </main>
 <main id="play" hidden>
 <div id="side">

@@ -384,6 +384,7 @@ ui:{
 'ما طلع التأكيد؟':'No confirmation?',
 'افتح نموذج الاقتراحات':'Open the suggestion form',
 'وش المشكلة؟':'What’s wrong?',
+'الموقع قيد التطوير، وممكن تواجهك فيه مشاكل. بلّغنا عنها ونصلحها.':'This site is still in development, so you may run into problems. Report them and we’ll fix them.',
 'أرسل البلاغ':'Send report',
 'تأكيد الإرسال يطلع لك تحت. إذا طلب منك تحقق، كمّله عشان يوصل البلاغ.':'The confirmation appears below. If it asks you to verify, finish that so your report reaches us.',
 'بلاغ ثاني':'Another report',
