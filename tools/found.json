@@ -307,7 +307,7 @@
 {"id":"batmtas","type":"tv","want":"Batman: The Animated Series","wantYear":1992,"ok":true,"tmdb":2098,"title":"Batman: The Animated Series","year":1992,"poster":"/lBomQFW1vlm1yUYMNSbFZ45R4Ox.jpg"},
 {"id":"gravityf","type":"tv","want":"Gravity Falls","wantYear":2012,"ok":true,"tmdb":40075,"title":"Gravity Falls","year":2012,"poster":"/qwi3p6PzKfQZ4YXBzv3CP5pO2dE.jpg"},
 {"id":"bojack","type":"tv","want":"BoJack Horseman","wantYear":2014,"ok":true,"tmdb":61222,"title":"BoJack Horseman","year":2014,"poster":"/6JFWzlChcGgLiIUo2COgNlWGFKy.jpg"},
-{"id":"southp","type":"tv","want":"South Park","wantYear":1997,"ok":true,"tmdb":2190,"title":"South Park","year":1997,"poster":"/qB4aR48OWxV3a2znyzEx7A4QW35.jpg"},
+{"id":"southp","type":"tv","want":"South Park","wantYear":1997,"ok":true,"tmdb":2190,"title":"South Park","year":1997,"poster":"/k7n2EVge7G77eMr3brztRGG1fFU.jpg"},
 {"id":"invinc","type":"tv","want":"Invincible","wantYear":2021,"ok":true,"tmdb":95557,"title":"INVINCIBLE","year":2021,"poster":"/4tblBrslcKSifMVZ3TmtT2ukMor.jpg"},
 {"id":"xmen97","type":"tv","want":"X-Men '97","wantYear":2024,"ok":true,"tmdb":138502,"title":"X-Men '97","year":2024,"poster":"/2HKBc5UiFw8JrruHq8S1Y7TnlW0.jpg"},
 {"id":"curb","type":"tv","want":"Curb Your Enthusiasm","wantYear":2000,"ok":true,"tmdb":4546,"title":"Curb Your Enthusiasm","year":2000,"poster":"/pjRRB1NCFJzCb0euvpia4rKDov1.jpg"},
@@ -319,5 +319,6 @@
 {"id":"westw","type":"tv","want":"The West Wing","wantYear":1999,"ok":true,"tmdb":688,"title":"The West Wing","year":1999,"poster":"/yz1qWFZ8kjgQjqB9NX5kWMetX4w.jpg"},
 {"id":"frasier","type":"tv","want":"Frasier","wantYear":1993,"ok":true,"tmdb":3452,"title":"Frasier","year":1993,"poster":"/gYAb6GCVEFsU9hzMCG5rxaxoIv3.jpg"},
 {"id":"lupin","type":"tv","want":"Lupin","wantYear":2021,"ok":true,"tmdb":96677,"title":"Lupin","year":2021,"poster":"/h6Z2oogE4mJk2uffdtIlLhb0EHx.jpg"},
-{"id":"erms","type":"tv","want":"ER","wantYear":1994,"ok":true,"tmdb":4588,"title":"ER","year":1994,"poster":"/fuS63AoFTkprf8PFeL1f8z68zJr.jpg"}
+{"id":"erms","type":"tv","want":"ER","wantYear":1994,"ok":true,"tmdb":4588,"title":"ER","year":1994,"poster":"/fuS63AoFTkprf8PFeL1f8z68zJr.jpg"},
+{"id":"got","type":"tv","want":"Game of Thrones","wantYear":2011,"ok":true,"tmdb":1399,"title":"Game of Thrones","year":2011,"poster":"/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg"}
 ]
