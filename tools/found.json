@@ -300,5 +300,9 @@
 {"id":"treasure","type":"tv","want":"Treasure Island","wantYear":1978,"ok":true,"tmdb":23956,"title":"Treasure Island","year":1978,"poster":"/oppcDycVry07Y0M9983aBall7hr.jpg"},
 {"id":"digimon","type":"tv","want":"Digimon Adventure","wantYear":1999,"ok":true,"tmdb":31654,"title":"Digimon: Digital Monsters","year":1999,"poster":"/vFJAiBNUlzEVa54mXgHGumr1z1s.jpg"},
 {"id":"flone","type":"tv","want":"The Swiss Family Robinson: Flone of the Mysterious Island","wantYear":1981,"ok":true,"tmdb":37799,"title":"The Swiss Family Robinson: Flone of the Mysterious Island","year":1981,"poster":"/76ShAw0PXsnKoxMkugaYEyeTAA8.jpg"},
-{"id":"pokemon","type":"tv","want":"Pokémon","wantYear":1997,"ok":true,"tmdb":60572,"title":"Pokémon","year":1997,"poster":"/6SltxNQn0MR4PfimSAU07APqgvx.jpg"}
+{"id":"pokemon","type":"tv","want":"Pokémon","wantYear":1997,"ok":true,"tmdb":60572,"title":"Pokémon","year":1997,"poster":"/6SltxNQn0MR4PfimSAU07APqgvx.jpg"},
+{"id":"got","type":"tv","want":"Game of Thrones","wantYear":2011,"ok":true,"tmdb":1399,"title":"Game of Thrones","year":2011,"poster":"/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg"},
+{"id":"twd","type":"tv","want":"The Walking Dead","wantYear":2010,"ok":true,"tmdb":1402,"title":"The Walking Dead","year":2010,"poster":"/ng3cMtxYKt1OSQYqFlnKWnVsqNO.jpg"},
+{"id":"pitt","type":"tv","want":"The Pitt","wantYear":2025,"ok":true,"tmdb":250307,"title":"The Pitt","year":2025,"poster":"/kvFSpESyBZMjaeOJDx7RS3P1jey.jpg"},
+{"id":"bob","type":"tv","want":"Band of Brothers","wantYear":2001,"ok":true,"tmdb":4613,"title":"Band of Brothers","year":2001,"poster":"/pGzV187ogXzgJrvPRy2YPi29ofH.jpg"}
 ]
