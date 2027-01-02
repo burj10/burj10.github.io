@@ -21,11 +21,11 @@ async function find([id,type,year,anime,names,tmdb]){
   const b=rank[0],ok=!!b&&b.score>=75&&!!b.poster&&(!rank[1]||b.score-rank[1].score>=3);
   return{id,type,want:names[0],wantYear:year,ok,...(b?{tmdb:b.tmdb,title:b.title,year:b.year,poster:b.poster}:{}),...(ok?{}:{others:rank.slice(0,5).map(({tmdb,title,year,poster})=>({tmdb,title,year,poster}))})};
 }
-// بدائل لبوسترات ما عجبتنا: ALTS="op saw"
-if(process.env.ALTS){const F=JSON.parse(await readFile(new URL('found.json',dir),'utf8')),r={};for(const id of process.env.ALTS.split(' ')){const o=F.find(x=>x.id===id),x=await get(`/${o.type}/${o.tmdb}/images`,{include_image_language:'en,ja,null'});r[id]=x.posters.sort((a,b)=>b.vote_count-a.vote_count||b.vote_average-a.vote_average).slice(0,12).map(p=>p.file_path)}await writeFile(new URL('alts.json',dir),JSON.stringify(r,null,1)+'\n')}
 const list=JSON.parse(await readFile(new URL('want.json',dir),'utf8')),out=[];let i=0;
 await Promise.all(Array.from({length:6},async()=>{while(i<list.length){const k=i++,w=list[k];try{out[k]=await find(w)}catch(e){out[k]={id:w[0],ok:false,error:e.message}}}}));
 await writeFile(new URL('found.json',dir),'[\n'+out.map(o=>JSON.stringify(o)).join(',\n')+'\n]\n');
+// بدائل لبوسترات ما عجبتنا: ALTS="op saw"
+if(process.env.ALTS){const F=JSON.parse(await readFile(new URL('found.json',dir),'utf8')),r={};for(const id of process.env.ALTS.split(' ')){const o=F.find(x=>x.id===id),x=await get(`/${o.type}/${o.tmdb}/images`,{include_image_language:'en,ja,null'});r[id]=x.posters.sort((a,b)=>b.vote_count-a.vote_count||b.vote_average-a.vote_average).slice(0,12).map(p=>p.file_path)}await writeFile(new URL('alts.json',dir),JSON.stringify(r,null,1)+'\n')}
 // شعارهم الرسمي لصفحة الحقوق
 try{const r=await fetch('https://www.themoviedb.org/assets/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg'),t=r.ok?await r.text():'';if(t.includes('<svg'))await writeFile(new URL('tmdb.svg',dir),t);else console.log('الشعار ما نزل: '+r.status)}catch(e){console.log('الشعار ما نزل')}
 const bad=out.filter(o=>!o.ok);console.log(`لقينا ${out.length-bad.length} من ${out.length}. يحتاج مراجعة: ${bad.map(o=>o.id).join(' ')||'ولا شي'}`);

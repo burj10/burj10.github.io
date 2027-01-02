@@ -15,7 +15,7 @@ jobs:
       - name: البحث عن البوسترات
         env:
           TMDB_KEY: ${{ secrets.TMDB_KEY }}
-          ALTS: op saw treasure anora
+          ALTS: got twd pitt bob
         run: node tools/posters.mjs
       - name: حفظ النتيجة للمراجعة
         run: |
