@@ -174,7 +174,7 @@ input:focus{border-color:var(--foc);outline:0}input::placeholder{color:var(--mut
 .on .w.wait{background:var(--wall);transition:none}.w.wait>*{opacity:0!important}
 #pop{position:absolute;left:0;top:0;width:0;height:0;z-index:40;pointer-events:none}#pop>i{position:fixed;inset:-70vh 0;background:rgba(20,26,22,.72)}#pop>div{position:absolute;transform-origin:0 0;will-change:transform}#pop u{position:absolute;inset:0;border-radius:calc(18*var(--u));box-shadow:0 0 calc(50*var(--u)) calc(6*var(--u)) rgba(var(--gl),.35)}#pop img{position:relative;display:block;width:100%;height:100%;object-fit:cover}#pop b{position:absolute;text-align:center;font-size:calc(21*var(--u));font-weight:600;line-height:1.4}
 /* غلاف اللعبة: يطلع إذا انفتح الدور، وبالضغط عليه يكبر */
-.cv{flex:none;width:calc(44*var(--u));height:calc(53*var(--u));margin:calc(-5*var(--u)) 0 calc(-5*var(--u)) calc(-6*var(--u));display:grid;place-items:center}.cv img{width:calc(38*var(--u));height:calc(49*var(--u));object-fit:cover;border-radius:calc(11*var(--u))}.miss .cv img{filter:saturate(.7) brightness(.85)}
+.cv{flex:none;width:calc(44*var(--u));height:calc(53*var(--u));margin:calc(-5*var(--u)) 0 calc(-5*var(--u)) calc(-6*var(--u));display:grid;place-items:center}.cv img{width:calc(38*var(--u));height:calc(49*var(--u));object-fit:cover;border-radius:calc(11*var(--u))}.cv.fg{width:calc(40*var(--u));margin-left:calc(3*var(--u))}.cv.fg img{width:calc(40*var(--u));height:calc(30*var(--u));border-radius:calc(7*var(--u))}.miss .cv img{filter:saturate(.7) brightness(.85)}
 #big{border:0;padding:calc(14*var(--u));border-radius:calc(22*var(--u));background:var(--wall);color:var(--on);text-align:center;max-width:min(calc(320*var(--u)),calc(100vw - calc(40*var(--u))));cursor:pointer}#big::backdrop{background:rgba(18,24,29,.78)}
 #big img{display:block;margin:auto;max-width:100%;max-height:62vh;border-radius:calc(12*var(--u))}#big b{display:block;margin:calc(10*var(--u)) 0 calc(8*var(--u));font-weight:500;line-height:1.5}#big .go{width:100%}
 #acts{display:flex;gap:calc(10*var(--u));margin-top:calc(14*var(--u))}#acts .alt{flex:1}
@@ -293,7 +293,7 @@ body[data-v=home] #foot{position:absolute;bottom:0;inset-inline-start:0;width:45
 #tower{grid-area:1/2/3/3}#fl{height:calc(100*var(--vh) - calc(50*var(--u)));grid-template-rows:repeat(10,minmax(0,1fr));gap:calc(7*var(--u))}
 #fl li{min-height:0;grid-template-columns:calc(30*var(--u)) minmax(0,1fr);align-items:stretch}#fl b{font-size:calc(18*var(--u));align-self:center}
 .w{min-height:0}.w span{font-size:calc(18.5*var(--u))}.w em{font-size:calc(17*var(--u))}.w i{font-size:calc(15*var(--u))}
-.cv{width:calc(47*var(--u));height:auto;align-self:stretch}.cv img{width:calc(42*var(--u));height:calc(53*var(--u))}
+.cv{width:calc(47*var(--u));height:auto;align-self:stretch}.cv img{width:calc(42*var(--u));height:calc(53*var(--u))}.cv.fg{width:calc(44*var(--u))}.cv.fg img{width:calc(44*var(--u));height:calc(33*var(--u))}
 #play h2{font-size:calc(32*var(--u));line-height:1.4;margin:calc(14*var(--u)) 0 calc(10*var(--u))}
 #gf .go{font-size:calc(19*var(--u));padding-inline:calc(28*var(--u))}#gi{min-height:calc(62*var(--u));font-size:max(16px,calc(21*var(--u)));padding-inline:calc(20*var(--u));border-radius:calc(18*var(--u))}#sug{top:calc(68*var(--u))}#sug button{min-height:calc(54*var(--u));font-size:calc(17*var(--u))}
 #msg{min-height:calc(44*var(--u));padding-top:calc(9*var(--u));font-size:calc(18*var(--u))}
@@ -331,7 +331,7 @@ body[data-v=home] #foot{position:absolute;bottom:0;inset-inline-start:0;width:45
 #onb .two{display:grid;gap:calc(10*var(--u));margin-top:calc(18*var(--u))}#onb .two button{display:flex;align-items:center;gap:calc(14*var(--u));min-height:calc(74*var(--u));padding:calc(10*var(--u)) calc(18*var(--u));border-radius:calc(18*var(--u));text-align:start;background:var(--wall);color:var(--on)}#onb .two button:first-child{background:var(--lit);color:var(--dark)}#onb .two button:active{transform:scale(.98)}#onb .two button:disabled{opacity:.6}#onb .two svg{flex:none;width:calc(32*var(--u));height:calc(32*var(--u));fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}#onb .two b{display:block;font-weight:600;font-size:calc(17*var(--u));line-height:1.5}#onb .two small{display:block;font-size:calc(13.5*var(--u));line-height:1.4;opacity:.8}
 /* الإنجليزي: الصفحة من اليسار لليمين */
 [dir=ltr] .bar>.ic:first-child svg,[dir=ltr] .day>svg,[dir=ltr] #city svg{transform:scaleX(-1)}
-[dir=ltr] .w{padding:calc(5*var(--u)) calc(5*var(--u)) calc(5*var(--u)) calc(15*var(--u))}[dir=ltr] .w:not(:has(.cv)){padding-right:calc(15*var(--u))}[dir=ltr] .w i{text-align:right}[dir=ltr] .cv{margin:calc(-5*var(--u)) calc(-6*var(--u)) calc(-5*var(--u)) 0}
+[dir=ltr] .w{padding:calc(5*var(--u)) calc(5*var(--u)) calc(5*var(--u)) calc(15*var(--u))}[dir=ltr] .w:not(:has(.cv)){padding-right:calc(15*var(--u))}[dir=ltr] .w i{text-align:right}[dir=ltr] .cv{margin:calc(-5*var(--u)) calc(-6*var(--u)) calc(-5*var(--u)) 0}[dir=ltr] .cv.fg{margin-right:calc(3*var(--u))}
 [dir=ltr] .flt button{padding:0 min(calc(9*var(--u)),2vw);font-size:min(calc(13.5*var(--u)),3.5vw)}[dir=ltr] .names input:first-child{box-shadow:inset calc(6*var(--u)) 0 var(--lit)}[dir=ltr] .names input:last-child{box-shadow:inset calc(6*var(--u)) 0 var(--two)}[dir=ltr] #onb .nmf{padding:calc(6*var(--u)) calc(6*var(--u)) calc(6*var(--u)) calc(16*var(--u))}[dir=ltr] .fm select{background-position:right calc(14*var(--u)) center}[dir=ltr] #req u{transform-origin:left}
 @media (min-width:960px) and (min-height:460px) and (min-aspect-ratio:1/1){[dir=ltr] #sky .st:not(.wide){right:auto;left:11%;transform:scaleX(-1)}.tools{display:flex}#onb .two{grid-template-columns:1fr 1fr;max-width:calc(640*var(--u));margin-inline:auto}#set{max-width:calc(640*var(--u))}}
 .flr.net svg{stroke:var(--two)}
@@ -2108,7 +2108,7 @@ else{
   for(const k in K){const e=K[k];if(e.en)e.n=/ S\d$/.test(e.en)?e.en.replace(/ S(\d)$/,', Season $1'):e.en}
   L.splice(L.findIndex(l=>l.id==='toon'),1);
   for(const l of L){const x=EN.l[l.id]||{},H=x.h&&x.h.split('|'),V=x.v&&x.v.split('|');l.qa=l.q;l.q=(x.q||l.q).replace(/(?<=[a-z])-(?=[a-z])/gi,'\u2011');l.t=EN.t[l.t]||l.t;if(l.s)l.s=EN.s[l.s]||l.s;for(const k of['nm','vm'])if(l[k])l[k]=EN.m[l[k]]||l[k];
-    l.a=l.a.map((a,i)=>[a[0],V?V[i]:cv(a[1]||''),H?H[i]:'',x.n&&x.n[a[0]]]);if(l.x)l.x=l.x.map(a=>[a[0],cv(a[1]||'')])}
+    l.a=l.a.map((a,i)=>[a[0],V?V[i]:cv(a[1]||''),H?H[i]:'',a[3]&&x.n&&x.n[a[0]]]);if(l.x)l.x=l.x.map(a=>[a[0],cv(a[1]||'')])}
   // نصوص الصفحة الثابتة
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)?2:1}),T=[];while(w.nextNode())T.push(w.currentNode);
   for(const n of T){const s=n.data.trim();if(s&&EN.ui[s])n.data=n.data.replace(s,EN.ui[s])}
@@ -2131,7 +2131,9 @@ const ten=n=>n===10?$t('العشرة'):$t('القائمة');
 const cnt=(x,p)=>x.f.filter(f=>f&&(p==null||f.by===p)).length;
 
 // أغلفة الألعاب: كل مفتاح هنا له صورة بنفس الاسم في مجلد covers. لإضافة صورة: ارفعها وزد مفتاحها
-const CV=new Set('gots hitman re4 mgs detroit daysg mafia2 sleepd watchd fc3 heavyr stray plague ow rocketl helld rivals bioshock cyber re2 fifa deathst bully overc arkham gt7 re7 re8 sh2 deadsp alieniso evilw untild bloodb ds1 ds3 demons wukong liesp nioh hollow crash dh budokai black nfsmw dmc sotc acb acr ac3 ac4 acrog acuni acsyn acori coe bg3 botw unch4 codbo3 gtsport gt3 gtavc gt4 gta3 tekken5 ffx mgs2 ff12 codmw4 codbo7 codmw3 codmw2 codvg codcw codmw codbo4 codbo6 astrob ac1 outlast gow er tlou1 ac2 tlou2 fortnite warzone apex valorant gta5 mc itt horizon spiderg sekiro rdr2 unch w3 r6 gta6 dbd littlen tekken we gtasa ptg codww2 kh adol atla b99 bb bbt bcs bear ben10 blacklist blackm boys casa cher cosmos courage crown dahmer dark dexlab dexter ech fleabag friends gumball hacks hand himym home house iwfy lost mad maisel malcolm manifest mentalist modern narcos office ozark pe pe2 peaky pinkp ppg prison queen robot s24 samj schitt scooby seinfeld severance sherlock shogun simpsons sopr sponge strang studio succ suits ted tlou tomj truedet twohalf veep vikings wedn widow wire witcher you wd1 wd2 st4 st5 br1 br3 got twd pitt bob'.split(' ')),CA={wd1:'wedn',wd2:'wedn',st4:'strang',st5:'strang',br1:'br',br3:'br'},cv=(id,big)=>AL[id]?`chars/${id}.webp`:TP[id]?`https://image.tmdb.org/t/p/${big?'w780':'w500'}${TP[id]}`:`covers/${CA[id]||id}.webp`;
+const CV=new Set('gots hitman re4 mgs detroit daysg mafia2 sleepd watchd fc3 heavyr stray plague ow rocketl helld rivals bioshock cyber re2 fifa deathst bully overc arkham gt7 re7 re8 sh2 deadsp alieniso evilw untild bloodb ds1 ds3 demons wukong liesp nioh hollow crash dh budokai black nfsmw dmc sotc acb acr ac3 ac4 acrog acuni acsyn acori coe bg3 botw unch4 codbo3 gtsport gt3 gtavc gt4 gta3 tekken5 ffx mgs2 ff12 codmw4 codbo7 codmw3 codmw2 codvg codcw codmw codbo4 codbo6 astrob ac1 outlast gow er tlou1 ac2 tlou2 fortnite warzone apex valorant gta5 mc itt horizon spiderg sekiro rdr2 unch w3 r6 gta6 dbd littlen tekken we gtasa ptg codww2 kh adol atla b99 bb bbt bcs bear ben10 blacklist blackm boys casa cher cosmos courage crown dahmer dark dexlab dexter ech fleabag friends gumball hacks hand himym home house iwfy lost mad maisel malcolm manifest mentalist modern narcos office ozark pe pe2 peaky pinkp ppg prison queen robot s24 samj schitt scooby seinfeld severance sherlock shogun simpsons sopr sponge strang studio succ suits ted tlou tomj truedet twohalf veep vikings wedn widow wire witcher you wd1 wd2 st4 st5 br1 br3 got twd pitt bob'.split(' ')),CA={wd1:'wedn',wd2:'wedn',st4:'strang',st5:'strang',br1:'br',br3:'br'},cv=(id,big)=>FL.has(id)?`flags/${id}.webp`:AL[id]?`chars/${id}.webp`:TP[id]?`https://image.tmdb.org/t/p/${big?'w780':'w500'}${TP[id]}`:`covers/${CA[id]||id}.webp`;
+// أعلام المنتخبات في مجلد flags
+const FL=new Set('fnGer fnBra fnArg fnIta fnFra fnNed fnEsp fnUru fnCze fnHun'.split(' '));for(const k of FL)CV.add(k);
 // بوسترات TMDB للي ما له صورة عندنا (posters.js). الصور اللي في مجلد covers لها الأولوية دايم
 const TP={},AL={},posters=()=>import('./posters.js?2').then(m=>{for(const k in m.default)if(!CV.has(k)){TP[k]=m.default[k];CV.add(k)}for(const k of m.chars)if(!CV.has(k)){AL[k]=1;CV.add(k)}}).catch(()=>{});
 
@@ -2205,7 +2207,7 @@ function fly(i){
   const run=pic=>{
     if(flyEnd!==end)return;const go=pic?930:40;w.classList.remove('wait');
     an(w,[{backgroundColor:wall},{backgroundColor:gold}],380,go);an(p,[{opacity:0},{opacity:1}],320,go+60);if(!pic)return later(end,500);
-    const V=window.visualViewport||{height:innerHeight,offsetTop:0},R=Math.min(1.6,Math.max(1,im.naturalHeight/im.naturalWidth)),u=U(),k=/\/chars\//.test(im.src)?.72:1,S=$('side').getBoundingClientRect(),gap=Math.min($('side2').getBoundingClientRect().top,V.offsetTop+V.height)-S.bottom-28*u,sp=S.height>0&&gap>110*u,H=sp?Math.min(300*u*k,gap):Math.min(186*u*R*k,V.height-120*u),W=H/R,cw=document.documentElement.clientWidth,OUT='cubic-bezier(.2,.75,.2,1)';
+    const V=window.visualViewport||{height:innerHeight,offsetTop:0},fg=c.classList.contains('fg'),R=fg?.75:Math.min(1.6,Math.max(1,im.naturalHeight/im.naturalWidth)),u=U(),k=/\/chars\//.test(im.src)?.72:1,S=$('side').getBoundingClientRect(),gap=Math.min($('side2').getBoundingClientRect().top,V.offsetTop+V.height)-S.bottom-28*u,sp=S.height>0&&gap>110*u,H=fg?Math.min((sp?186:165)*u,sp?gap:V.height-120*u):sp?Math.min(300*u*k,gap):Math.min(186*u*R*k,V.height-120*u),W=H/R,cw=document.documentElement.clientWidth,OUT='cubic-bezier(.2,.75,.2,1)';
     an(c,[{opacity:0},{opacity:1}],1,go+440);
     o=document.createElement('div');o.id='pop';o.setAttribute('aria-hidden','true');$('play').append(o);
     // الحساب كله بالنسبة للصفحة نفسها مو للشاشة: لو تحركت الصفحة أو طلع الكيبورد، البوستر يتحرك معها وينزل في دوره
@@ -2217,7 +2219,7 @@ function fly(i){
       an(dim,[{opacity:1},{opacity:0}],400,0,'ease','forwards');an(t,[{opacity:1},{opacity:0}],170,0,'ease','forwards');an(g1,[{opacity:1},{opacity:0}],260,0,'ease','forwards');
       if(!seen)return an(f,[{opacity:1,transform:'none'},{opacity:0,transform:`translate(${W*.07}px,${H*.07}px) scale(.86)`}],320,0,'ease','forwards');
       an(f,[{transform:'none'},{transform:`translate(${r.left-q.left-x-cx*s}px,${r.top-q.top-y-cy*s}px) scale(${s})`}],560,0,E,'forwards');
-      an(pc,[{clipPath:`inset(0px 0px round ${18*u}px)`},{clipPath:`inset(${cy}px ${cx}px round ${11*u/s}px)`}],560,0,E,'forwards');
+      an(pc,[{clipPath:`inset(0px 0px round ${18*u}px)`},{clipPath:`inset(${cy}px ${cx}px round ${(fg?7:11)*u/s}px)`}],560,0,E,'forwards');
     },820);later(end,1400);
   };
   if(!im)return run(false);w.classList.add('wait');
@@ -2345,7 +2347,7 @@ function paint(){
   if(g.mode==='net')netHud();
   $('hud').hidden=g.over;
   F.forEach((e,i)=>{const li=$('fl').children[i],f=g.f[i],o=f||g.over&&g.rev!==false,[tx0,q]=li.children[1].children,[s,v]=tx0.children,was=li.className,pic=li.querySelector('.cv');
-    if(!o||!CV.has(e.id))pic&&pic.remove();else if(!pic)li.children[1].insertAdjacentHTML('beforeend',`<button type="button" class="cv" data-a="cv" data-id="${e.id}" aria-label="${$t('كبّر غلاف {0}',esc(e.n))}"><img src="${cv(e.id)}" alt=""></button>`);
+    if(!o||!CV.has(e.id))pic&&pic.remove();else if(!pic)li.children[1].insertAdjacentHTML('beforeend',`<button type="button" class="cv${FL.has(e.id)?' fg':''}" data-a="cv" data-id="${e.id}" aria-label="${$t(FL.has(e.id)?'كبّر علم {0}':'كبّر غلاف {0}',esc(e.n))}"><img src="${cv(e.id)}" alt=""></button>`);
     li.className=f?'on':o?'miss':'';if(f&&!was.includes('on')&&g.last===i)li.classList.add('new');if(l.sq&&!f&&!g.over&&g.floor===i)li.classList.add('at');li.style.setProperty('--c',C[f?f.by:0]);
     if(o){s.textContent=e.n;v.textContent=e.v}else{s.textContent=v.textContent='';const h=g.h[i]?$t('يبدأ بحرف {0}',ini(e.n)):'';q.textContent=e.q&&h?`${e.q} (${ini(e.n)}…)`:e.q||h;q.style.direction=l.ar&&!h?'ltr':''}});
   chgPaint();

@@ -182,6 +182,7 @@ ui:{
 '{0} من {1}':'{0} of {1}',
 'باقي {0} محاولات':'{0} tries left',
 'كبّر غلاف {0}':'Enlarge the {0} cover',
+'كبّر علم {0}':'Enlarge the {0} flag',
 'يبدأ بحرف {0}':'Starts with {0}',
 'مين بطل {0}؟':'Who won in {0}?',
 'اكتب اسم تتوقعه':'Type your guess',
