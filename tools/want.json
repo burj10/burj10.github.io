@@ -313,16 +313,11 @@
 ["curb", "tv", 2000, false, ["Curb Your Enthusiasm"]],
 ["rome", "tv", 2005, false, ["Rome"]],
 ["sixfeet", "tv", 2001, false, ["Six Feet Under"]],
-["snl", "tv", 1975, false, ["Saturday Night Live"]],
-["lwt", "tv", 2014, false, ["Last Week Tonight with John Oliver"]],
 ["mtm", "tv", 1970, false, ["The Mary Tyler Moore Show"]],
-["rupaul", "tv", 2009, false, ["RuPaul's Drag Race"]],
 ["cheersy", "tv", 1982, false, ["Cheers"]],
 ["hillst", "tv", 1981, false, ["Hill Street Blues"]],
 ["westw", "tv", 1999, false, ["The West Wing"]],
 ["frasier", "tv", 1993, false, ["Frasier"]],
 ["lupin", "tv", 2021, false, ["Lupin"]],
-["hannib", "tv", 2013, false, ["Hannibal"]],
-["clonew", "tv", 2008, false, ["Star Wars: The Clone Wars"]],
-["it90", "tv", 1990, false, ["It"]]
+["erms", "tv", 1994, false, ["ER"]]
 ]
