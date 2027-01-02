@@ -1,0 +1,18 @@
+# يشتغل يدوي بس: Actions > حفظ صور الشخصيات > Run workflow
+name: حفظ صور الشخصيات
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: تنزيل الصور
+        run: pip install -q pillow && python3 tools/chars-save.py
+      - name: حفظها في الموقع
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add chars && (git diff --cached --quiet || git commit -qm "صور الشخصيات محفوظة في الموقع") && git pull -q --rebase && git push -q
