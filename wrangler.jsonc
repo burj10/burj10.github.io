@@ -1,0 +1,10 @@
+{
+  // إعدادات النشر على Cloudflare
+  "name": "burj10",
+  "main": "server.js",
+  "compatibility_date": "2026-11-01",
+  // ملفات الموقع هي كل المجلد، إلا المكتوب في .assetsignore
+  "assets": { "directory": "." },
+  "durable_objects": { "bindings": [{ "name": "HALL", "class_name": "Hall" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hall"] }]
+}
