@@ -10,7 +10,9 @@ async function get(path,q={}){
     if(r.ok)return r.json();if(r.status===401){console.error('::error::المفتاح غير صحيح');process.exit(1)}if(r.status===429||r.status>=500){await wait(1000*(n+1));continue}throw Error(path+' '+r.status)}
   throw Error(path+' ما رد')}
 const flat=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/×/g,'x').replace(/&/g,'and').replace(/[^\p{L}\p{N}]/gu,'');
-async function find([id,type,year,anime,names]){
+async function find([id,type,year,anime,names,tmdb]){
+  // رقم محدد: اخترناه بعد المراجعة
+  if(tmdb){const x=await get(`/${type}/${tmdb}`,{language:'en-US',append_to_response:'credits'});return{id,type,want:names[0],wantYear:year,ok:!!x.poster_path,tmdb,title:x.title||x.name,year:+(x.release_date||x.first_air_date||'').slice(0,4),poster:x.poster_path,by:(x.credits?.crew||[]).filter(c=>c.job==='Director').map(c=>c.name).join()||(x.origin_country||[]).join()}}
   const pool=new Map();
   for(const q of names)for(const language of['en-US','ja-JP'].slice(0,anime?2:1)){const r=await get('/search/'+type,{query:q,language,include_adult:'false'});for(const x of(r.results||[]).slice(0,12)){const o=pool.get(x.id)||{x,names:new Set()};for(const t of[x.title,x.name,x.original_title,x.original_name])t&&o.names.add(t);if(language==='en-US')o.x=x;pool.set(x.id,o)}}
   const want=names.map(flat),rank=[...pool.values()].map(({x,names:N})=>{

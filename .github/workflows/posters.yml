@@ -24,3 +24,8 @@ jobs:
           git diff --cached --quiet || git commit -m "نتيجة البحث عن البوسترات، للمراجعة"
           git pull --rebase
           git push
+      - name: لوحة البوسترات في فرع منفصل
+        run: |
+          pip install -q pillow && mkdir -p /tmp/sheets && python3 tools/sheet.py
+          git checkout -q --orphan review-posters && git rm -rqf . && cp /tmp/sheets/*.jpg . && git add *.jpg
+          git commit -qm "لوحة البوسترات للمراجعة" && git push -f origin review-posters
