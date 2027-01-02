@@ -301,7 +301,8 @@ heidi:'/nAKSRtyLnjV3bcpyaxlhyFtMVQJ.jpg',
 treasure:'/mlOBXmNBaSIkIsW6ouWjSNLR1of.jpg',
 digimon:'/vFJAiBNUlzEVa54mXgHGumr1z1s.jpg',
 flone:'/76ShAw0PXsnKoxMkugaYEyeTAA8.jpg',
-pokemon:'/6SltxNQn0MR4PfimSAU07APqgvx.jpg'
+pokemon:'/6SltxNQn0MR4PfimSAU07APqgvx.jpg',
+bluey:'/9p4pNoGcuyCfHcGWKNrTopqMWtq.jpg',rickm:'/owhkU6KRqdXoUQpjV8uyZGPtX58.jpg',arcane:'/87C0wecB8bHb1PsrKBI4kJiEkgV.jpg',batmtas:'/lBomQFW1vlm1yUYMNSbFZ45R4Ox.jpg',gravityf:'/qwi3p6PzKfQZ4YXBzv3CP5pO2dE.jpg',bojack:'/6JFWzlChcGgLiIUo2COgNlWGFKy.jpg',southp:'/qB4aR48OWxV3a2znyzEx7A4QW35.jpg',invinc:'/4tblBrslcKSifMVZ3TmtT2ukMor.jpg',xmen97:'/2HKBc5UiFw8JrruHq8S1Y7TnlW0.jpg',curb:'/pjRRB1NCFJzCb0euvpia4rKDov1.jpg',rome:'/1A1BwgWO3Sw379VEhR0vkTuE3XW.jpg',sixfeet:'/sCgzLaVlFy8KxtxRPvt1V5MNTDb.jpg',mtm:'/nFsgsmK7isjtdEVTL35mJEQZHuO.jpg',cheersy:'/nD1ZQBKbgKSmKcrAkWTofohsScj.jpg',hillst:'/elvCmYxmwVzv2va3rLKponOJOfm.jpg',westw:'/yz1qWFZ8kjgQjqB9NX5kWMetX4w.jpg',frasier:'/gYAb6GCVEFsU9hzMCG5rxaxoIv3.jpg',lupin:'/h6Z2oogE4mJk2uffdtIlLhb0EHx.jpg',erms:'/fuS63AoFTkprf8PFeL1f8z68zJr.jpg'
 };
 // شخصيات الأنمي: صورها في مجلد chars (بدون لاو والجوبي)
 export const chars='luffy zoro nami usopp sanji chopper nrobin franky brook jinbe pain konan itachi kisame deidara sasori hidan kakuzu zetsu tobi yammy starrk barragan harribel ulq nnoitra grimm zommari szayel aaron shukaku matatabi isobu sgoku kokuo saiken chomei gyuki kurama ttEre ttMik ttArm ttLev ttErw ttHan ttRei ttAnn ttZek ttHis nrNar nrSas nrSak nrKak nrJir nrTsu nrGaa nrLee nrShi nrMin jjYuj jjMeg jjNob jjGoj jjSuk jjNan jjToj jjMak jjYut jjGet dsTan dsNez dsZen dsIno dsRen dsTen dsMui dsMit dsGiy dsShi hxGon hxKil hxKur hxLeo hxHis hxNet hxChr hxMer hxIll hxBis ace opWb opBb opAka opAok opKiz opCro opDof opEne dnLig dnL dnMis dnRyu dnNea dnMel dnRem dnSoi dnMat dnWat'.split(' ');
