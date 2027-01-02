@@ -1,7 +1,7 @@
 # ينزّل صور الشخصيات المعتمدة في chars-found.json مرة وحدة، ويحطها في مجلد chars بالموقع. ما يلمس مجلد covers أبدًا
 import json,io,os,time,urllib.request,urllib.error
 from PIL import Image
-F=[o for o in json.load(open('tools/chars-found.json')) if o.get('ok')];os.makedirs('chars',exist_ok=True)
+F=[o for o in json.load(open('tools/chars-found.json')) if (o.get('ok') or o['id']=='szayel') and o['id']!='law'];os.makedirs('chars',exist_ok=True)
 def get(u,ref=None):
     h={'User-Agent':'burj10-tools (https://burj10.github.io)'}
     if ref:h['Referer']=ref
