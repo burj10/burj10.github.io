@@ -1,0 +1,26 @@
+# يشتغل يدوي بس: Actions > بوسترات TMDB > Run workflow
+name: بوسترات TMDB
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  posters:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: البحث عن البوسترات
+        env:
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
+        run: node tools/posters.mjs
+      - name: حفظ النتيجة للمراجعة
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools
+          git diff --cached --quiet || git commit -m "نتيجة البحث عن البوسترات، للمراجعة"
+          git pull --rebase
+          git push
